@@ -9,6 +9,7 @@ int main(int argc, char **argv, char **envp)
 {
 	const char *sockpath = "/tmp/bleh.sock";
 	DECLARE_SCM_RIGHTS_BUF(scmbuf, 1);
+	int __cleanup_fd serverfd = -1;
 	struct msghdr msg = { 0 };
 	int fds[] = { 0 };
 	int ret;
@@ -24,6 +25,30 @@ int main(int argc, char **argv, char **envp)
 		return 1;
 	}
 
+	serverfd = ret;
+
+	while(true) {
+		int __cleanup_fd clientfd = -1;
+		DECLARE_SCM_RIGHTS_BUF(scmbuf, 1);
+		int fds[] = { 0 };
+
+		ret = smolipc_server_accept(serverfd);
+		if (ret < 0) {
+			printf("Failed to accept IPC client: %d\n", ret);
+			return 1;
+		}
+
+		printf("Someone joined the party~~~~\n");
+		clientfd = ret;
+
+		ret = scm_send_fds(clientfd, &scmbuf, sizeof(scmbuf), fds, ARRAY_SIZE(fds), 0);
+		if (ret <= 0) {
+			printf("failed to send fds: %d\n", ret);
+			return 1;
+		}
+
+		printf("Sent fds\n");
+	}
 
 
 	return 0;

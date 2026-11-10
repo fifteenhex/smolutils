@@ -28,7 +28,7 @@ static inline int smolipc_server_create(const char *path, int backlog)
 	struct sockaddr_un addr = {
 		.sun_family = AF_UNIX,
 	};
-	int __cleanup_fd fd;
+	int __cleanup_fd fd = -1;
 	int ret;
 
 	/* Clean up any dangling socket file */
@@ -65,9 +65,29 @@ static inline int smolipc_server_accept(int fd)
 	return conn_fd;
 }
 
-static inline int smolipc_server_connect(const char *path)
+static inline int smolipc_client_connect(const char *path)
 {
-	return 0;
+	struct sockaddr_un addr = {
+		.sun_family = AF_UNIX,
+	};
+	int __cleanup_fd fd = -1;
+	int ret;
+
+	/* Setup the address to connect() to */
+	strncpy(addr.sun_path, path, strlen(path));
+
+	/* Attempt to create a unix domain socket */
+	ret  = socket(AF_UNIX, SOCK_STREAM, 0);
+	if (ret < 0)
+		return ret;
+
+	/* Got a socket, lets wire it up */
+	fd = ret;
+	ret = connect(fd, (struct sockaddr *) &addr, sizeof(addr));
+	if (ret < 0)
+		return ret;
+
+	return keep_fd(&fd);
 }
 
 /* memfd + futex stuff */
