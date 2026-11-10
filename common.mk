@@ -72,6 +72,7 @@ HEADERS = $(LOCAL_CONFIG) $(LOCAL_CONFIG_STAMP) \
 	  inc/unaligned.h \
 	  inc/users.h \
 	  inc/util.h \
+	  inc/ipc.h \
 	  inc/scmrights.h \
 	  $(wildcard inc/arch/*/*.h)
 
