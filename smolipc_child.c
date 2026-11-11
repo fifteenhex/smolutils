@@ -26,7 +26,7 @@ int main(int argc, char **argv, char **envp)
 
 		ret = scm_recv_fds(fd, &scmbuf, sizeof(scmbuf), fds, &nfds, 0);
 		if (!ret) {
-			printf("IPC server probably exited\n");
+			printf("IPC kicked us or exited\n");
 			return 1;
 		}
 
