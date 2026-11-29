@@ -1,7 +1,7 @@
 _build:
 	mkdir $@
 
-NOLIBCBRANCH=nolibc-staticpie-20260829
+NOLIBCBRANCH=nolibc-staticpie-20261102
 NOLIBCREPO=https://github.com/fifteenhex/linux.git
 
 # Everything here is per architecture, pass ARCH=x86_64 or ARCH=m68k. The
