@@ -18,7 +18,7 @@ jobs:
       - name: Work out the image name
         id: name
         run: |
-          key=$(cat Dockerfile.ci <(grep -E '^TOOLCHAIN_' Makefile.ci) | sha256sum | cut -c1-16)
+          key=$(cat Dockerfile.ci <(grep -E '^(TOOLCHAIN_|[A-Z]+(BRANCH|REPO)=)' Makefile.ci) | sha256sum | cut -c1-16)
           echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:ci-$key" >> "$GITHUB_OUTPUT"
 
       - name: Log in to the registry

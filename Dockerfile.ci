@@ -1,4 +1,5 @@
-# The CI image, rebuilt when this or the toolchains in Makefile.ci change
+# The CI image, rebuilt when this or the toolchains or the repos in Makefile.ci
+# change
 FROM ubuntu:26.04
 
 ENV DEBIAN_FRONTEND=noninteractive
