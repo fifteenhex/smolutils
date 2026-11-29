@@ -63,7 +63,8 @@ HEADERS = $(LOCAL_CONFIG) $(LOCAL_CONFIG_STAMP) \
 	  inc/tool.h \
 	  inc/unaligned.h \
 	  inc/users.h \
-	  inc/util.h
+	  inc/util.h \
+	  inc/scmrights.h
 
 # This allows you to extend the rootfs with tarballs containing extra
 # goodies but the configuration from rootfs.tarwak.json applies, probably
