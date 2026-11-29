@@ -35,6 +35,13 @@ _build/.stamp.nolibcext_cloned: | _build
 	git -C _build clone --depth 1 --branch $(NOLIBCEXTBRANCH) $(NOLIBCEXTREPO)
 	touch $@
 
+NOLIBGCCBRANCH=master
+NOLIBGCCREPO=https://github.com/fifteenhex/nolibgcc.git
+
+_build/.stamp.nolibgcc_cloned: | _build
+	git -C _build clone --depth 1 --branch $(NOLIBGCCBRANCH) $(NOLIBGCCREPO)
+	touch $@
+
 TARWAKBRANCH=master
 TARWAKREPO=https://github.com/fifteenhex/tarwak.git
 
@@ -44,13 +51,15 @@ _build/.stamp.tarwak_cloned: | _build
 
 NOLIBCPATH = `realpath _build/linux/tools/include/nolibc/`
 NOLIBCEXTPATH = `realpath _build/nolibc-extensions`
+NOLIBGCCPATH = `realpath _build/nolibgcc`
 
 TARWAK=_build/tarwak/build/tarwak
 $(TARWAK): _build/.stamp.tarwak_cloned
 	cd _build/tarwak && meson setup build
 	cd _build/tarwak/build && meson compile
 
-DEPS = _build/.stamp.linux_cloned _build/.stamp.nolibcext_cloned $(TARWAK)
+DEPS = _build/.stamp.linux_cloned _build/.stamp.nolibcext_cloned \
+       _build/.stamp.nolibgcc_cloned $(TARWAK)
 
 # $(1) arch: fetch its toolchain, and the options for the arch makefiles
 define arch_targets
@@ -66,6 +75,7 @@ TOOLCHAINDEP_$(1) = _build/.stamp.toolchain_$(1)_extracted
 OPTS_$(1) = UAPIDIR="$$(UAPI_$(1))" \
 	NOLIBCDIR=$$(NOLIBCPATH) \
 	NOLIBCEXTDIR=$$(NOLIBCEXTPATH) \
+	NOLIBGCCDIR=$$(NOLIBGCCPATH) \
 	CROSS_COMPILE=$$(CROSS_$(1)) \
 	TARWAK=`realpath $$(TARWAK)`
 endef

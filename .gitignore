@@ -9,6 +9,7 @@ tools/configtags
 *.elf.dbg
 *.tar
 *.erofs
+nolibgcc.*/
 
 # Makefile.ci stuff
 _build/
