@@ -118,6 +118,12 @@ static inline ssize_t scm_send_fds(int sock, const void *buf, size_t len,
 	return sendmsg(sock, &msg, flags);
 }
 
+static inline ssize_t scm_send_fds_nobuf(int sock, const int *fds,
+					 unsigned int nfds, int flags)
+{
+	return scm_send_fds(sock, NULL, 0, fds, nfds, flags);
+}
+
 /*
  * Receive up to len bytes into buf and up to SCM_FDS_MAX fds into fds,
  * *nfds is set to how many fds came. Pass MSG_CMSG_CLOEXEC in flags to
@@ -169,5 +175,12 @@ static inline ssize_t scm_recv_fds(int sock, void *buf, size_t len,
 
 	return ret;
 }
+
+static inline ssize_t scm_recv_fds_nobuf(int sock, int *fds, unsigned int *nfds,
+					 int flags)
+{
+	return scm_recv_fds(sock, NULL, 0, fds, nfds, flags);
+}
+
 
 #endif /* _SMOLUTILS_SCMRIGHTS_H */
