@@ -29,7 +29,6 @@ int main(int argc, char **argv, char **envp)
 
 	while(true) {
 		int __cleanup_fd clientfd = -1;
-		DECLARE_SCM_RIGHTS_BUF(scmbuf, 1);
 		int fds[] = { 0 };
 
 		ret = smolipc_server_accept(serverfd);
@@ -41,7 +40,7 @@ int main(int argc, char **argv, char **envp)
 		printf("Someone joined the party~~~~\n");
 		clientfd = ret;
 
-		ret = scm_send_fds(clientfd, &scmbuf, sizeof(scmbuf), fds, ARRAY_SIZE(fds), 0);
+		ret = scm_send_fds_nobuf(clientfd, fds, ARRAY_SIZE(fds), 0);
 		if (ret <= 0) {
 			printf("failed to send fds: %d\n", ret);
 			return 1;

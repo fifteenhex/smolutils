@@ -23,7 +23,7 @@ int main(int argc, char **argv, char **envp)
 		int fds[] = { 0 };
 		int nfds = ARRAY_SIZE(fds);
 
-		ret = scm_recv_fds(fd, NULL, 0, fds, &nfds, 0);
+		ret = scm_recv_fds_nobuf(fd, fds, &nfds, 0);
 
 		printf("ret %d\n", ret);
 		if (!ret) {
