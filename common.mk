@@ -1,4 +1,9 @@
+SMOL_FORMAT_FILES = $(wildcard *.c *.h inc/*.h inc/arch/*/*.h)
+
 include smolcommon.mk
+
+# Arch specific stuff then generic versions
+COPTS += -I$(CURDIR)/inc/arch/$(SMOL_ARCH_DIR) -I$(CURDIR)/inc/arch/generic
 
 # Make sure we know where tarwak is
 ifndef TARWAK
@@ -35,6 +40,7 @@ HEADERS = $(LOCAL_CONFIG) $(LOCAL_CONFIG_STAMP) \
 	  dungeon.h \
 	  inc/android_sparse_img.h \
 	  inc/asserts.h \
+	  inc/atomic.h \
 	  inc/auth.h \
 	  inc/cleanup.h \
 	  inc/cmdline.h \
@@ -64,7 +70,8 @@ HEADERS = $(LOCAL_CONFIG) $(LOCAL_CONFIG_STAMP) \
 	  inc/unaligned.h \
 	  inc/users.h \
 	  inc/util.h \
-	  inc/scmrights.h
+	  inc/scmrights.h \
+	  $(wildcard inc/arch/*/*.h)
 
 # This allows you to extend the rootfs with tarballs containing extra
 # goodies but the configuration from rootfs.tarwak.json applies, probably

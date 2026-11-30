@@ -60,10 +60,12 @@ endif
 SMOL_SUFFIX = $(SMOL_ARCH)
 
 ifeq ($(SMOL_ARCH),x86_64)
+SMOL_ARCH_DIR = x86_64
 COPTS += -D R_AMD64_RELATIVE=8 -Wl,-z,noseparate-code
 _PIE = -fpie -static-pie
 _LINK = pie
 else ifneq ($(filter $(SMOL_ARCH),cortexa7 cortexa9),)
+SMOL_ARCH_DIR = arm
 COPTS += -march=armv7-a -mtune=$(subst cortexa,cortex-a,$(SMOL_ARCH)) \
 	 -D R_ARM_RELATIVE=23
 COPTS += -Wl,-u,raise
@@ -71,18 +73,21 @@ SMOL_LIBS += -lgcc
 _PIE = -fpie -static-pie
 _LINK = static
 else ifeq ($(SMOL_ARCH),68000)
+SMOL_ARCH_DIR = m68k
 COPTS += -m68000 -mstrict-align -D R_68K_RELATIVE=22
 # Segments with different permissions can share a page when there's no MMU
 COPTS += -Wl,-z,max-page-size=4
 _PIE = -fpie -pie -Wl,--no-dynamic-linker
 _LINK = pie
 else ifneq ($(filter $(SMOL_ARCH),68030 68040 68060),)
+SMOL_ARCH_DIR = m68k
 COPTS += -m$(SMOL_ARCH) -D R_68K_RELATIVE=22
 COPTS += -Wl,-z,max-page-size=4096
 SMOL_LIBS += -lgcc
 _PIE = -fpie -pie -Wl,--no-dynamic-linker
 _LINK = pie
 else ifeq ($(SMOL_ARCH),sh3)
+SMOL_ARCH_DIR = sh
 COPTS += -m3 -D R_SH_RELATIVE=165
 # LTO fix
 COPTS += -Wl,-u,_start_wrapper
@@ -90,6 +95,7 @@ SMOL_LIBS += -lgcc
 _PIE = -fpie -pie -Wl,--no-dynamic-linker
 _LINK = static
 else ifeq ($(SMOL_ARCH),sh4)
+SMOL_ARCH_DIR = sh
 COPTS += -m4 -D R_SH_RELATIVE=165
 # LTO fix
 COPTS += -Wl,-u,_start_wrapper
