@@ -42,6 +42,7 @@ HEADERS = $(LOCAL_CONFIG) $(LOCAL_CONFIG_STAMP) \
 	  inc/asserts.h \
 	  inc/atomic.h \
 	  inc/auth.h \
+	  inc/bitmap.h \
 	  inc/cleanup.h \
 	  inc/cmdline.h \
 	  inc/colour.h \

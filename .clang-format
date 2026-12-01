@@ -43,6 +43,7 @@ ExperimentalAutoDetectBinPacking: false
 # Don't mess up my lovely foreach macro!
 ForEachMacros:
   - 'foreach'
+  - 'bitmap_for_each_set'
 
 IndentCaseLabels: false
 IndentGotoLabels: false
