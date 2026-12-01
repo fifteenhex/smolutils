@@ -48,6 +48,7 @@ HEADERS = $(LOCAL_CONFIG) $(LOCAL_CONFIG_STAMP) \
 	  inc/colour.h \
 	  inc/date.h \
 	  inc/fs.h \
+	  inc/futex.h \
 	  inc/gpio.h \
 	  inc/io.h \
 	  inc/kernfs.h \
