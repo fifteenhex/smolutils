@@ -104,4 +104,34 @@ static inline void futex_up(struct futex *f)
 	__futex_wake(f, 1);
 }
 
+struct futex_event {
+	uint32_t seq;
+};
+
+static inline uint32_t futex_event_get(const struct futex_event *ev)
+{
+	return atomic_load_u32(&ev->seq);
+}
+
+static inline void futex_event_signal(struct futex_event *ev)
+{
+	atomic_fetch_add_u32(&ev->seq, 1);
+	futex(&ev->seq, FUTEX_WAKE, INT_MAX, NULL, NULL, 0);
+}
+
+/* Error is -1 with errno ETIMEDOUT or EINTR */
+static inline int futex_event_wait(const struct futex_event *ev, uint32_t seen,
+				   const struct timespec *deadline)
+{
+	while (futex_event_get(ev) == seen) {
+		long ret = futex((uint32_t *) &ev->seq, FUTEX_WAIT_BITSET, seen,
+				 deadline, NULL, FUTEX_BITSET_MATCH_ANY);
+
+		if (ret && errno != EAGAIN)
+			return -1;
+	}
+
+	return 0;
+}
+
 #endif /* _SMOLUTILS_FUTEX_H */
