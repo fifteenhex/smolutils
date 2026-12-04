@@ -63,6 +63,7 @@ HEADERS = $(LOCAL_CONFIG) $(LOCAL_CONFIG_STAMP) \
 	  inc/pts.h \
 	  inc/readln.h \
 	  inc/resolv.h \
+	  inc/robustfutex.h \
 	  inc/signals.h \
 	  inc/spawn.h \
 	  inc/strings.h \
